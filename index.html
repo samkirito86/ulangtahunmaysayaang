@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Kenangan Cinta - Hadiah Ulang Tahun Dita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8e1e7 0%, #ffe4e1 50%, #f5f5dc 100%);
+            color: #8b0000; /* Merah marun */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Halaman Pembuka */
+        #intro {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, #ffe4e1 0%, #f8e1e7 100%);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        #intro h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #dc143c; /* Merah marun lebih gelap */
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #intro p {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #8b0000;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .heart {
+            font-size: 4rem;
+            color: #ff69b4; /* Pink pastel */
+            animation: pulse 2s infinite;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: linear-gradient(45deg, #dc143c, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #dc143c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .section p, .section ul {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #8b0000;
+            max-width: 700px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(255, 182, 193, 0.3); /* Pink pastel transparan */
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .section li:hover {
+            background: rgba(255, 182, 193, 0.6);
+        }
+
+        .memory-item {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            background: #ffe4e1;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .memory-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Surprise Section */
+        #surprise {
+            background: linear-gradient(135deg, #dc143c 0%, #f8e1e7 100%);
+            color: white;
+            display: none;
+        }
+
+        #surprise.visible {
+            display: flex;
+        }
+
+        #surprise .message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            color: #8b0000;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Scroll Effects */
+        .scroll-hint {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #intro h1 { font-size: 2rem; }
+            #intro p { font-size: 1.2rem; }
+            .section h2 { font-size: 2rem; }
+            .section p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman Pembuka -->
+    <section id="intro" class="container">
+        <h1>SELAMAT ULANG TAHUN DITA ZURMAIDA<br>14 Februari 2026</h1>
+        <p>Hai sayang, ada sesuatu yang spesial menunggu kamu di sini. Sebuah ruang kecil penuh kenangan dan perasaan yang aku simpan khusus untuk kamu. Siap buka hadiahnya satu per satu? 😊</p>
+        <div class="heart">❤️</div>
+        <button onclick="nextSection('story')">Mulai Petualangan Cinta</button>
+    </section>
+
+    <!-- Section 1: Cerita Perjalanan Cinta -->
+    <section id="story" class="section container">
+        <h2>Perjalanan Kita Bersama</h2>
+        <p>Ingat ya, Pertama kita kenal, aku yang selalu jual mahal ke kamu kamu nya juga demikian, tapi entah kenapa kita sampai pacaran ya wkwk, Sekarang, setelah sekian lama, kamu masih yang terbaik yang pernah aku temui. Terima kasih ya, sayang, karena mau jalanin ini semua bareng aku. 💕</p>
+        <p>Dan lucu banget, aku juga masih heran kenapa kita masih pacaran wkwk 😄</p>
+    </section>
+
+    <!-- Section 2: Momen Bermakna -->
+    <section id="moments" class="section container">
+        <h2>Momen-Momen Kecil Kita</h2>
+        <p>Mungkin terlihat biasa, tapi ini yang bikin aku selalu inget sama kamu:</p>
+        <div class="memory-item">Waktu kita jalan jalan malem, kamu peluk aku sambil bilang "Aku seneng banget hari ini."</div>
+        <div class="memory-item">Malam-malam kita nongkrong ga jelas, Rasanya hangat banget.</div>
+        <div class="memory-item">Kamu kirim pesan pagi-pagi "Selamat pagi, sayang! Semangat ya hari ini." Bikin aku tersenyum seharian.</div>
+        <div class="memory-item">Waktu kita bareng random, kamu yang bikin aku ketawa, Lucu banget! 😂</div>
+        <div class="memory-item">Dan yang paling aku suka, waktu kamu dukung aku pas aku lagi down. Kamu selalu ada, tanpa diminta.</div>
+    </section>
+
+    <!-- Section 3: Hal-Hal yang Disukai -->
+    <section id="likes" class="section container">
+        <h2>Hal-Hal yang Aku Suka dari Kamu</h2>
+        <ul>
+            <li>Cara kamu ketawa yang lepas, bikin suasana jadi hidup.</li>
+            <li>Kamu selalu jujur, bahkan pas lagi marah, aku suka itu.</li>
+            <li>Cara memperlakukan aku, rasanya aman dan nyaman.</li>
+            <li>Kamu suka bikin surprise kecil, kayak kirim foto lucu atau pesan manis.</li>
+            <li>Dan yang paling, kamu selalu ada buat aku, tanpa syarat. Aku sayang banget sama itu.</li>
+        </ul>
+        <p>Intinya, kamu sempurna di mata aku, meski kadang kamu bilang nggak. 😘</p>
+    </section>
+
+    <!-- Section 4: Pesan Tulus -->
+    <section id="message" class="section container">
+        <h2>Pesan dari Hati</h2>
+        <p>Selamat ulang tahun ya sayang<br>
+        Kamu harus semangat menjalani apapun yang ada di depan kamu, karena dengan kamu bisa menghadapi semua yang didepan kamu, membuat kamu jadi manusia yang kuat sayang, dengan itu juga, kamu juga semakin dewasa dari hari kemarin, jangan sampai apapun yang kamu lakuin sejauh ini sia sia, jangan kecewain diri kamu sendiri sayang, jangan menyerah sama diri sendiri yaa<br>
+        Aku sayaaang sama kamu, aku harap kedepannya kamu bisa tumbuh dari pengalaman pengalaman kamu yang sebelumya, mengambil pelajaran dari masalah masalah yang sebelumnya, aku gabakal bosen narik kamu ketika kamu menyerah sayang<br>
+        Semoga di tahun ini menjadi tahun kamu yang tumbuh, menjadi tahun kamu yang bersinar, menjadi tahun kamu yang baik dari tahun tahun sebelumnya, semoga di usia yang baru ini, kamu selalu diberikan kesehatan, ketenangan dalam menghadapi apapun itu<br>
+        Aku memang ngga sempurna, tapi aku bakal selalu usaha buat ada, buat dukung kamu apapun itu pilihan kamu, selagi itu baik<br>
+        Aku bangga sama kamu, sama hati kamu, sama usaha kamu sejauh ini, selamat ulang tahun ya sayang, semoga tahun ini membawa lebih banyak bahagia daripada luka, love you</p>
+    </section>
+
+    <!-- Surprise Section -->
+    <section id="surprise" class="section container">
+        <h2>Surprise! 🎉</h2>
+        <div class="message">
+            <p>Hai sayang, kamu udah sampe sini ya? Terima kasih banget karena udah buka hadiah ini. Aku pengen bilang, kamu adalah cahaya di hidup aku. Kedepannya, aku mau kita terus bareng, hadapi apa aja, ketawa bareng, nangis bareng kalau perlu. Aku janji bakal selalu ada, dukung kamu, dan sayang kamu lebih dari apa pun. Kamu udah bikin hidup aku lebih indah, dan aku nggak bisa bayangin tanpa kamu. oh ya, mungkin pesan ini sekalian untuk hari valentine kita ya sayang, jadi selamat hari valentine sayaang, Love you forever, sayang. 💖</p>
+            <p>Oh ya, satu lagi: mungkin aku belum bisa kasih apa apa sayang, untuk saat ini hanya ini yang bisa aku kasih ke kamu, Terima kasih ya, karena mau jadi bagian dari hidup aku. Semoga ulang tahun ini bawa kebahagiaan yang lebih banyak lagi! 😊</p>
+        </div>
+    </section>
+
+    <!-- Scroll Hint -->
+    <div class="scroll-hint" id="scrollHint">👇</div>
+
+    <script>
+        let currentSection = 0;
+        const sections = document.querySelectorAll('.section');
+        const scrollHint = document.getElementById('scrollHint');
+
+        function nextSection(id) {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById(id).classList.add('visible');
+            currentSection = Array.from(sections).indexOf(document.getElementById(id));
+            scrollHint.style.display = 'block';
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const windowHeight = window.innerHeight;
+
+            sections.forEach((section, index) => {
+                const offsetTop = section.offsetTop;
+                if (scrollTop > offsetTop - windowHeight / 2 && index > currentSection) {
+                    section.classList.add('visible');
+                    currentSection = index;
+                }
+            });
+
+            // Show surprise after last section
+            if (currentSection === sections.length - 2 && scrollTop > sections[sections.length - 2].offsetTop + sections[sections.length - 2].offsetHeight - windowHeight) {
+                document.getElementById('surprise').classList.add('visible');
+                scrollHint.style.display = 'none';
+            }
+        });
+
+        // Hover effects for memory items
+        document.querySelectorAll('.memory-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'scale(1.05)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
